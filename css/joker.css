@@ -1,0 +1,109 @@
+#btn-joker {
+  background: linear-gradient(135deg, var(--joker-purple), var(--joker-pink));
+  border: 1px solid rgba(219,39,119,0.4);
+  color: #fff;
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow .2s, transform .15s, background .2s;
+}
+
+#btn-joker:not(:disabled):hover {
+  box-shadow: 0 4px 20px var(--joker-glow);
+  transform: translateY(-2px);
+}
+
+#btn-joker:disabled { opacity: .35; cursor: default; }
+
+#btn-joker.joker-active {
+  background: linear-gradient(135deg, #db2777, var(--joker-purple));
+  box-shadow: 0 0 0 2px #db2777, 0 0 20px var(--joker-glow);
+  animation: jokerPulse 1s ease-in-out infinite;
+}
+
+#joker-panel {
+  position: fixed;
+  top: 68px;
+  left: 14px;
+  z-index: 400;
+  background: linear-gradient(135deg, rgba(61,10,80,0.95), rgba(30,5,50,0.97));
+  border: 1.5px solid rgba(219,39,119,0.4);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 170px;
+  box-shadow: 0 8px 32px rgba(124,58,237,0.3);
+  animation: slideInLeft .3s ease;
+  pointer-events: none;
+}
+
+#joker-panel.show { display: flex; }
+
+.joker-panel-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(244,114,182,0.8);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.joker-panel-hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.5;
+}
+
+.joker-panel-key {
+  font-size: 9px;
+  color: rgba(255,255,255,0.35);
+  margin-top: 2px;
+}
+
+.joker-card {
+  background: linear-gradient(135deg, #2d1b69 0%, #1a0533 50%, #2d1b69 100%) !important;
+  border: 2px solid rgba(219,39,119,0.6) !important;
+  box-shadow: 0 4px 20px rgba(124,58,237,0.4), inset 0 1px 0 rgba(255,255,255,0.1) !important;
+  cursor: pointer;
+  animation: jokerShimmer 3s ease-in-out infinite;
+}
+
+.joker-label {
+  color: #f472b6 !important;
+  font-size: 16px !important;
+  text-shadow: 0 0 8px rgba(244,114,182,0.8);
+}
+
+.joker-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: rgba(244,114,182,0.5);
+  text-transform: uppercase;
+}
+
+.joker-movable { cursor: grab; }
+
+.tab-col.joker-drop-target {
+  outline: 2px dashed rgba(219,39,119,0.5);
+  outline-offset: 3px;
+  border-radius: var(--r);
+  cursor: crosshair;
+}
+
+.tab-col.joker-drop-target::after {
+  content: '🃏';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 10px;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 1;
+}
